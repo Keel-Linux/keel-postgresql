@@ -8,8 +8,8 @@ bats_require_minimum_version 1.5.0
 
 SERVICES=overlay/etc/confconsole/services.txt
 
-@test "services: Webmin, SSH and PostgreSQL, for both address families" {
-    [ "$(grep -c '^Webmin: ' "$SERVICES")" -eq 2 ]
+@test "services: SSH and PostgreSQL for both address families, the access network once" {
+    [ "$(grep -c '^Admin: ' "$SERVICES")" -eq 1 ]
     [ "$(grep -c '^SSH/SFTP: ' "$SERVICES")" -eq 2 ]
     [ "$(grep -c '^PostgreSQL: ' "$SERVICES")" -eq 2 ]
 }
