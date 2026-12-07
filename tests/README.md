@@ -40,6 +40,8 @@ the machine matches the description.
 - `firewall.bats`: the ports that the Makefile gives the Webmin firewall
   (22 and 12321 only; not 5432, a mesh port, and not 12320, where no web
   shell is).
+- `plan.bats`: the package plan names the server, its client, `patroni`
+  and `python3-etcd` (handbook decision 0101, point 2).
 - `services.bats`: the services screen names only what the image has.
 - `commission.yaml`: the commissioning contract (handbook decision 0075),
   which `bin/keel-commission` of `Keel-Linux/.github` reads.
