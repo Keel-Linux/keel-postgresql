@@ -18,7 +18,10 @@ postgresql-client
    point 2). keel writes its configuration and starts patroni@<scope>
    only on such a node, so on every other node the packages stay idle.
    apt does not install python3-etcd with patroni: without it Patroni has
-   no etcd store and does not start (handbook evidence of 2026-12-07) */
+   no etcd store and does not start (handbook evidence of 2026-12-07).
+   Debian enables patroni.service, which starts only when
+   /etc/patroni/config.yml exists; keel writes /etc/patroni/<scope>.yml
+   for patroni@<scope>.service and never that file */
 patroni
 python3-etcd
 
