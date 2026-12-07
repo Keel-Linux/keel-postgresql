@@ -1,3 +1,15 @@
+keel-postgresql-19.0 (13) keel; urgency=medium
+
+  * The layer installs patroni and python3-etcd (handbook decision 0101,
+    point 2). keel writes the configuration of Patroni from the spec and
+    starts patroni@<scope> only on a node whose spec gives the database
+    to Patroni (database.server.replication.manager: patroni). apt does
+    not install python3-etcd with patroni, and without it Patroni has no
+    etcd store, so the plan names both. tests/plan.bats keeps both
+    packages in the plan.
+
+ -- KeelLinux maintainers <admin@keellinux.org>  Mon, 07 Dec 2026 12:00:00 +0000
+
 keel-postgresql-19.0 (12) keel; urgency=medium
 
   * Webmin answers only on the access network of the administrators
